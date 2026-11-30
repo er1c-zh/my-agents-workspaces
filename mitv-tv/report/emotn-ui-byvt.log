@@ -28,25 +28,13 @@ I: Building apk file...
 I: Copying unknown files/dir...
 I: Built apk into: emotn-ui-byvt-unsigned.apk
 + /usr/local/lib/android/sdk/build-tools/34.0.0/zipalign -f -p 4 emotn-ui-byvt-unsigned.apk emotn-ui-byvt-aligned.apk
-+ /usr/local/lib/android/sdk/build-tools/34.0.0/apksigner sign --ks ci.keystore -storepass android -keypass android --v1-signing-enabled true --v2-signing-enabled true --out out/emotn-ui-byvt.apk emotn-ui-byvt-aligned.apk
-Unsupported option: -storepass. See --help for supported options.
-Traceback (most recent call last):
-  File "/home/runner/work/my-agents-workspaces/my-agents-workspaces/mitv-tv/scripts/repack.py", line 114, in <module>
-    main()
-    ~~~~^^
-  File "/home/runner/work/my-agents-workspaces/my-agents-workspaces/mitv-tv/scripts/repack.py", line 106, in main
-    sh(
-    ~~^
-        "%s sign --ks %s %s --v1-signing-enabled true --v2-signing-enabled true "
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        "--out out/%s.apk %s-aligned.apk" % (APKSIGNER, KEYSTORE, KS_ARGS, name, name)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "/home/runner/work/my-agents-workspaces/my-agents-workspaces/mitv-tv/scripts/repack.py", line 27, in sh
-    subprocess.run(cmd, shell=True, check=True)
-    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/subprocess.py", line 578, in run
-    raise CalledProcessError(retcode, process.args,
-                             output=stdout, stderr=stderr)
-subprocess.CalledProcessError: Command '/usr/local/lib/android/sdk/build-tools/34.0.0/apksigner sign --ks ci.keystore -storepass android -keypass android --v1-signing-enabled true --v2-signing-enabled true --out out/emotn-ui-byvt.apk emotn-ui-byvt-aligned.apk' returned non-zero exit status 1.
++ /usr/local/lib/android/sdk/build-tools/34.0.0/apksigner sign --ks ci.keystore --ks-key-alias ci --ks-pass pass:android --key-pass pass:android --v1-signing-enabled true --v2-signing-enabled true --out out/emotn-ui-byvt.apk emotn-ui-byvt-aligned.apk
++ /usr/local/lib/android/sdk/build-tools/34.0.0/apksigner verify --print-certs out/emotn-ui-byvt.apk
+Signer #1 certificate DN: CN=mitv ci
+Signer #1 certificate SHA-256 digest: 4592125aa94bc418b59ee1292cf23d869cb35833b9ce4bf7969eaf7f7b45fc80
+Signer #1 certificate SHA-1 digest: 2272e04b78b9a41ce7570e84b8bf1809ee8f3b6d
+Signer #1 certificate MD5 digest: abb72b21d64badf5ec8dfb783092a350
++ /usr/local/lib/android/sdk/build-tools/34.0.0/aapt2 dump badging out/emotn-ui-byvt.apk | head -3
+package: name='com.bytv.launcher' versionCode='47' versionName='1.1.0.2' platformBuildVersionName='10' platformBuildVersionCode='29' compileSdkVersion='29' compileSdkVersionCodename='10'
+sdkVersion:'21'
+targetSdkVersion:'26'

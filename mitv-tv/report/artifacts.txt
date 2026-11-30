@@ -1,3 +1,5 @@
-total 24
--rw-r--r-- 1 runner runner 12703 Nov 30 11:55 adbkeeper.apk
--rw-r--r-- 1 runner runner  5480 Nov 30 11:55 adbkeeper.apk.idsig
+total 15524
+-rw-r--r-- 1 runner runner    12703 Nov 30 11:58 adbkeeper.apk
+-rw-r--r-- 1 runner runner     5481 Nov 30 11:58 adbkeeper.apk.idsig
+-rw-r--r-- 1 runner runner 15732762 Nov 30 11:58 emotn-ui-byvt.apk
+-rw-r--r-- 1 runner runner   132457 Nov 30 11:58 emotn-ui-byvt.apk.idsig
