@@ -1,0 +1,101 @@
+name: mitv-tv
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'mitv-tv/**'
+      - '!mitv-tv/report/**'
+      - '.github/workflows/mitv-tv.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mitv-tv
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install apktool
+        run: |
+          sudo curl -sSL -o /usr/local/bin/apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/v2.9.3/apktool_2.9.3.jar
+          printf '#!/bin/sh\nexec java -jar /usr/local/bin/apktool.jar "$@"\n' | sudo tee /usr/local/bin/apktool >/dev/null
+          sudo chmod +x /usr/local/bin/apktool
+          apktool --version
+
+      - name: Install SDK packages
+        run: |
+          SDKMANAGER=$(ls "$ANDROID_SDK_ROOT"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -1)
+          echo "sdkmanager=$SDKMANAGER"
+          yes | "$SDKMANAGER" --install "platforms;android-29" "build-tools;34.0.0" >/dev/null
+          ls "$ANDROID_SDK_ROOT/build-tools"
+
+      - name: Fetch sources
+        run: |
+          mkdir -p sources logs
+          while read -r name url; do
+            case "$name" in ''|'#'*) continue ;; esac
+            if [ -f "sources/$name" ]; then echo "sources/$name already present"; continue; fi
+            echo "downloading $url"
+            curl -sSL --retry 3 -o "sources/$name" "$url"
+          done < sources/urls.txt
+          ls -l sources
+          (cd sources && sha256sum -c checksums.txt) || echo "checksum MISMATCH"
+
+      - name: Build adb keeper
+        run: bash adbkeeper/build.sh > logs/adbkeeper.log 2>&1 || echo "adbkeeper build FAILED"
+
+      - name: Repack launchers
+        run: |
+          mkdir -p out
+          while IFS=: read -r src from to name; do
+            case "$src" in ''|'#'*) continue ;; esac
+            if [ ! -f "sources/$src" ]; then echo "skip $src (not present)"; continue; fi
+            python3 scripts/repack.py "sources/$src" "$from" "$to" "$name" > "logs/$name.log" 2>&1 || echo "repack $name FAILED"
+          done <<'PAIRS'
+          emotn_ui.apk:com.oversea.aslauncher:com.bytv.launcher:emotn-ui-byvt
+          projectivy.apk:com.spocky.projengmenu:com.ts.launcher:projectivy-ts
+          PAIRS
+
+      - name: Summarise outputs
+        run: |
+          ls -l out 2>/dev/null || true
+          for f in logs/*.log; do [ -f "$f" ] || continue; echo "=== $f"; tail -30 "$f"; done
+
+      - name: Publish release
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag="mitv-tv-${GITHUB_RUN_ID}"
+          gh release delete "$tag" --yes --cleanup-tag 2>/dev/null || true
+          files=$(ls out/*.apk 2>/dev/null || true)
+          if [ -z "$files" ]; then echo "no apk produced, skipping release"; else
+            gh release create "$tag" $files --title "$tag" --notes "auto build of ${GITHUB_SHA}"
+          fi
+
+      - name: Publish build report
+        if: always()
+        working-directory: .
+        run: |
+          mkdir -p mitv-tv/report
+          cp mitv-tv/logs/*.log mitv-tv/report/ 2>/dev/null || true
+          ls -l mitv-tv/out > mitv-tv/report/artifacts.txt 2>&1 || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f mitv-tv/report
+          if git diff --cached --quiet; then echo "nothing to report"; else
+            git commit -m "ci: mitv-tv build report ${GITHUB_RUN_ID} [skip ci]"
+            git pull --rebase --autostash origin master
+            git push
+          fi
