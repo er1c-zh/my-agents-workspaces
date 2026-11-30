@@ -31,10 +31,6 @@ I: Built apk into: emotn-ui-byvt-unsigned.apk
 + /usr/local/lib/android/sdk/build-tools/34.0.0/apksigner sign --ks ci.keystore --ks-key-alias ci --ks-pass pass:android --key-pass pass:android --v1-signing-enabled true --v2-signing-enabled true --out out/emotn-ui-byvt.apk emotn-ui-byvt-aligned.apk
 + /usr/local/lib/android/sdk/build-tools/34.0.0/apksigner verify --print-certs out/emotn-ui-byvt.apk
 Signer #1 certificate DN: CN=mitv ci
-Signer #1 certificate SHA-256 digest: 4592125aa94bc418b59ee1292cf23d869cb35833b9ce4bf7969eaf7f7b45fc80
-Signer #1 certificate SHA-1 digest: 2272e04b78b9a41ce7570e84b8bf1809ee8f3b6d
-Signer #1 certificate MD5 digest: abb72b21d64badf5ec8dfb783092a350
-+ /usr/local/lib/android/sdk/build-tools/34.0.0/aapt2 dump badging out/emotn-ui-byvt.apk | head -3
-package: name='com.bytv.launcher' versionCode='47' versionName='1.1.0.2' platformBuildVersionName='10' platformBuildVersionCode='29' compileSdkVersion='29' compileSdkVersionCodename='10'
-sdkVersion:'21'
-targetSdkVersion:'26'
+Signer #1 certificate SHA-256 digest: 64f0364ae9bad12f2222e2e0ef54dc11c1f6a335cca3f04f754cc0e6ae1d568f
+Signer #1 certificate SHA-1 digest: 18f837f831d64e423161b2b739bafefd22e15da4
+Signer #1 certificate MD5 digest: cfba7431a3cbdc323bee36eca15a5ca5

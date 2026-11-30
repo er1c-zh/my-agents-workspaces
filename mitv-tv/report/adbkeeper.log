@@ -6,7 +6,7 @@ Generating 2,048 bit RSA key pair and self-signed certificate (SHA256withRSA) wi
 == add dex
 == align + sign
 Signer #1 certificate DN: CN=mitv ci
-Signer #1 certificate SHA-256 digest: 4592125aa94bc418b59ee1292cf23d869cb35833b9ce4bf7969eaf7f7b45fc80
-Signer #1 certificate SHA-1 digest: 2272e04b78b9a41ce7570e84b8bf1809ee8f3b6d
-Signer #1 certificate MD5 digest: abb72b21d64badf5ec8dfb783092a350
--rw-r--r-- 1 runner runner 12703 Nov 30 11:58 out/adbkeeper.apk
+Signer #1 certificate SHA-256 digest: 64f0364ae9bad12f2222e2e0ef54dc11c1f6a335cca3f04f754cc0e6ae1d568f
+Signer #1 certificate SHA-1 digest: 18f837f831d64e423161b2b739bafefd22e15da4
+Signer #1 certificate MD5 digest: cfba7431a3cbdc323bee36eca15a5ca5
+-rw-r--r-- 1 runner runner 12703 Nov 30 12:05 out/adbkeeper.apk
