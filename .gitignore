@@ -1,7 +1,3 @@
 *.keystore
 mitv-tv/work_*/
 mitv-tv/out/
-mitv-tv/logs/
-mitv-tv/*-unsigned.apk
-mitv-tv/*-aligned.apk
-mitv-tv/sources/*.apk
