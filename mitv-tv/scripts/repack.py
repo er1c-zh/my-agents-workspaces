@@ -6,6 +6,9 @@ authorities, custom permission names and dotted package strings in smali);
 class names and class descriptors are left untouched, because they have to keep
 matching the compiled code.
 
+Set REPACK_PATCH_SMALI=0 to leave the smali string literals alone (useful when a
+launcher keeps validating its original package name).
+
 Usage: repack.py <apk> <source_package> <target_package> <output_name>
 """
 import os
@@ -21,6 +24,7 @@ APKSIGNER = os.path.join(BT, "apksigner")
 KEYSTORE = "ci.keystore"
 KS = "ci"
 KS_PASS = "android"
+PATCH_SMALI = os.environ.get("REPACK_PATCH_SMALI", "1") != "0"
 
 
 def sh(cmd):
@@ -100,7 +104,10 @@ def main():
     shutil.rmtree(work, ignore_errors=True)
     sh("apktool d -f -o %s %s" % (work, src))
     patch_manifest(os.path.join(work, "AndroidManifest.xml"), srcpkg, tgtpkg)
-    patch_smali(work, srcpkg, tgtpkg)
+    if PATCH_SMALI:
+        patch_smali(work, srcpkg, tgtpkg)
+    else:
+        print("smali patch disabled", flush=True)
     sh("apktool b --use-aapt2 -o %s-unsigned.apk %s" % (name, work))
     sh("%s -f -p 4 %s-unsigned.apk %s-aligned.apk" % (ZIPALIGN, name, name))
     os.makedirs("out", exist_ok=True)
@@ -110,7 +117,6 @@ def main():
         % (APKSIGNER, KEYSTORE, KS, KS_PASS, KS_PASS, name, name)
     )
     sh("%s verify --print-certs out/%s.apk" % (APKSIGNER, name))
-    sh("%s dump badging out/%s.apk | head -3" % (ZIPALIGN.replace("zipalign", "aapt2"), name))
 
 
 if __name__ == "__main__":

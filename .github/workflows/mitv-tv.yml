@@ -36,7 +36,6 @@ jobs:
       - name: Install SDK packages
         run: |
           SDKMANAGER=$(ls "$ANDROID_SDK_ROOT"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -1)
-          echo "sdkmanager=$SDKMANAGER"
           yes | "$SDKMANAGER" --install "platforms;android-29" "build-tools;34.0.0" >/dev/null
           ls "$ANDROID_SDK_ROOT/build-tools"
 
@@ -67,10 +66,18 @@ jobs:
           projectivy.apk:com.spocky.projengmenu:com.ts.launcher:projectivy-ts
           PAIRS
 
+      - name: Repack variant without smali patch (tamper-check probe)
+        run: |
+          if [ -f sources/emotn_ui.apk ]; then
+            REPACK_PATCH_SMALI=0 python3 scripts/repack.py sources/emotn_ui.apk \
+              com.oversea.aslauncher com.bytv.launcher.special emotn-ui-byvt-nosmali \
+              > logs/emotn-nosmali.log 2>&1 || echo "nosmali variant FAILED"
+          fi
+
       - name: Summarise outputs
         run: |
           ls -l out 2>/dev/null || true
-          for f in logs/*.log; do [ -f "$f" ] || continue; echo "=== $f"; tail -30 "$f"; done
+          for f in logs/*.log; do [ -f "$f" ] || continue; echo "=== $f"; tail -20 "$f"; done
 
       - name: Publish release
         if: always()
