@@ -19,7 +19,8 @@ BT = os.path.join(SDK, "build-tools", "34.0.0")
 ZIPALIGN = os.path.join(BT, "zipalign")
 APKSIGNER = os.path.join(BT, "apksigner")
 KEYSTORE = "ci.keystore"
-KS_ARGS = "-storepass android -keypass android"
+KS = "ci"
+KS_PASS = "android"
 
 
 def sh(cmd):
@@ -31,8 +32,8 @@ def ensure_keystore():
     if os.path.exists(KEYSTORE):
         return
     sh(
-        "keytool -genkeypair -keystore {ks} -alias ci -keyalg RSA -keysize 2048 "
-        "-validity 10000 {args} -dname \"CN=mitv ci\"".format(ks=KEYSTORE, args=KS_ARGS)
+        "keytool -genkeypair -keystore %s -alias %s -keyalg RSA -keysize 2048 -validity 10000 "
+        "-storepass %s -keypass %s -dname \"CN=mitv ci\"" % (KEYSTORE, KS, KS_PASS, KS_PASS)
     )
 
 
@@ -104,10 +105,12 @@ def main():
     sh("%s -f -p 4 %s-unsigned.apk %s-aligned.apk" % (ZIPALIGN, name, name))
     os.makedirs("out", exist_ok=True)
     sh(
-        "%s sign --ks %s %s --v1-signing-enabled true --v2-signing-enabled true "
-        "--out out/%s.apk %s-aligned.apk" % (APKSIGNER, KEYSTORE, KS_ARGS, name, name)
+        "%s sign --ks %s --ks-key-alias %s --ks-pass pass:%s --key-pass pass:%s "
+        "--v1-signing-enabled true --v2-signing-enabled true --out out/%s.apk %s-aligned.apk"
+        % (APKSIGNER, KEYSTORE, KS, KS_PASS, KS_PASS, name, name)
     )
     sh("%s verify --print-certs out/%s.apk" % (APKSIGNER, name))
+    sh("%s dump badging out/%s.apk | head -3" % (ZIPALIGN.replace("zipalign", "aapt2"), name))
 
 
 if __name__ == "__main__":
