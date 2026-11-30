@@ -1,0 +1,12 @@
+Generating 2,048 bit RSA key pair and self-signed certificate (SHA256withRSA) with a validity of 10,000 days
+	for: CN=mitv ci
+== javac
+== d8
+== aapt2 link
+== add dex
+== align + sign
+Signer #1 certificate DN: CN=mitv ci
+Signer #1 certificate SHA-256 digest: 437ecb963cff4dcb27f6611a10862ae481827fde31265b6a216578a4a437a741
+Signer #1 certificate SHA-1 digest: b148c9238ea53e54f09a7c2c0b614cc545722e94
+Signer #1 certificate MD5 digest: 1e27384364e17bfc20181091201228ed
+-rw-r--r-- 1 runner runner 12703 Nov 30 11:55 out/adbkeeper.apk
