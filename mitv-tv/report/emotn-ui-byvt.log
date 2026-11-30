@@ -31,6 +31,6 @@ I: Built apk into: emotn-ui-byvt-unsigned.apk
 + /usr/local/lib/android/sdk/build-tools/34.0.0/apksigner sign --ks ci.keystore --ks-key-alias ci --ks-pass pass:android --key-pass pass:android --v1-signing-enabled true --v2-signing-enabled true --out out/emotn-ui-byvt.apk emotn-ui-byvt-aligned.apk
 + /usr/local/lib/android/sdk/build-tools/34.0.0/apksigner verify --print-certs out/emotn-ui-byvt.apk
 Signer #1 certificate DN: CN=mitv ci
-Signer #1 certificate SHA-256 digest: 64f0364ae9bad12f2222e2e0ef54dc11c1f6a335cca3f04f754cc0e6ae1d568f
-Signer #1 certificate SHA-1 digest: 18f837f831d64e423161b2b739bafefd22e15da4
-Signer #1 certificate MD5 digest: cfba7431a3cbdc323bee36eca15a5ca5
+Signer #1 certificate SHA-256 digest: cf005db65fd8fb5e957d2535dacf7490e553c5f5dfdbbdbf6ce891a85475b704
+Signer #1 certificate SHA-1 digest: d06d4a77ef186e711a1eb75830de68f254ed1f92
+Signer #1 certificate MD5 digest: cca6dea4e164237b03d78bf5c79eb9b0
